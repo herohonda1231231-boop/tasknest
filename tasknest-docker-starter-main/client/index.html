@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html>
+  <head><meta charset="UTF-8" /><title>TaskNest</title></head>
+  <body>
+    <h1>TaskNest</h1>
+    <input id="title" placeholder="Add a task" />
+    <button onclick="add()">Add</button>
+    <ul id="list"></ul>
+    <script>
+      const API = "http://localhost:5000";
+      async function load() {
+        const res = await fetch(API + "/api/tasks");
+        const tasks = await res.json();
+        document.getElementById("list").innerHTML = tasks.map((n) => "<li>" + n.title + "</li>").join("");
+      }
+      async function add() {
+        const input = document.getElementById("title");
+        await fetch(API + "/api/tasks", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ title: input.value }),
+        });
+        input.value = "";
+        load();
+      }
+      load();
+    </script>
+  </body>
+</html>
